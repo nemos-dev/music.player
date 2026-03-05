@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Music Player Pro</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="bg"></div>
+
+  <main class="shell">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">♪</div>
+        <div>
+          <div class="brandTitle">Music Player Pro</div>
+          <div class="brandSub" id="status">Ready</div>
+        </div>
+      </div>
+
+      <div class="headerActions">
+        <button class="pill" id="themeBtn" title="Theme (T)">
+          <span class="dot"></span>
+          <span id="themeLabel">Dark</span>
+        </button>
+
+        <label class="pill filePill" title="Add music files (mp3, wav, ogg)">
+          <input id="fileInput" type="file" accept="audio/*" multiple hidden />
+          + Add songs
+        </label>
+      </div>
+    </header>
+
+    <section class="grid">
+      <!-- NOW PLAYING -->
+      <section class="card now">
+        <div class="coverWrap">
+          <img id="cover" class="cover" alt="cover">
+          <canvas id="viz" class="viz" width="900" height="240"></canvas>
+          <div class="shine"></div>
+        </div>
+
+        <div class="meta">
+          <div class="titleRow">
+            <div class="song" id="song">—</div>
+            <button class="iconBtn" id="favBtn" title="Favorite (F)">♡</button>
+          </div>
+          <div class="artist" id="artist">—</div>
+        </div>
+
+        <div class="progress">
+          <div class="times">
+            <span id="cur">0:00</span>
+            <span id="dur">0:00</span>
+          </div>
+          <input id="seek" type="range" min="0" max="1000" value="0"/>
+        </div>
+
+        <div class="transport">
+          <button class="iconBtn" id="prev" title="Prev (←)">⟪</button>
+          <button class="playBtn" id="play" title="Play/Pause (Space)">▶</button>
+          <button class="iconBtn" id="next" title="Next (→)">⟫</button>
+
+          <div class="spacer"></div>
+
+          <button class="pill small" id="shuffle" title="Shuffle (S)">Shuffle</button>
+          <button class="pill small" id="repeat" title="Repeat (R)">Repeat: Off</button>
+        </div>
+
+        <div class="tools">
+          <div class="tool">
+            <div class="toolLabel">Volume</div>
+            <div class="toolRow">
+              <button class="iconBtn" id="mute" title="Mute (M)">🔊</button>
+              <input id="vol" type="range" min="0" max="100" value="80">
+              <div class="mini" id="volTxt">80%</div>
+            </div>
+          </div>
+
+          <div class="tool">
+            <div class="toolLabel">Speed</div>
+            <div class="toolRow">
+              <input id="speed" type="range" min="50" max="200" value="100">
+              <div class="mini" id="speedTxt">1.00×</div>
+            </div>
+          </div>
+
+          <div class="tool">
+            <div class="toolLabel">A–B Loop</div>
+            <div class="toolRow">
+              <button class="pill small" id="setA" title="Set A (A)">Set A</button>
+              <button class="pill small" id="setB" title="Set B (B)">Set B</button>
+              <button class="pill small danger" id="clrAB" title="Clear A/B (L)">Clear</button>
+              <div class="mini" id="abTxt">A: —  B: —</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hint">
+          Drag & drop audio files anywhere • Hotkeys: Space, ←/→, S, R, M, T, F, A, B, L
+        </div>
+
+        <audio id="audio" preload="metadata"></audio>
+      </section>
+
+      <!-- LIBRARY -->
+      <section class="card lib">
+        <div class="libTop">
+          <div class="libTitle">Library</div>
+          <div class="libActions">
+            <input id="search" class="search" placeholder="Search title/artist..." />
+            <button class="pill small" id="sortBtn" title="Sort">Sort: Default</button>
+          </div>
+        </div>
+
+        <div class="dropzone" id="dropzone">
+          Drop files here to add to playlist
+        </div>
+
+        <div class="listHead">
+          <div>Track</div>
+          <div class="right">Time</div>
+        </div>
+
+        <div class="list" id="list"></div>
+
+        <div class="footerRow">
+          <div class="muted" id="count">0 tracks</div>
+          <button class="pill small danger" id="clearLib" title="Clear library (keeps demo)">Clear added</button>
+        </div>
+      </section>
+    </section>
+
+    <footer class="miniPlayer" id="miniPlayer">
+      <div class="miniLeft">
+        <img id="miniCover" alt="c">
+        <div class="miniMeta">
+          <div class="miniTitle" id="miniTitle">—</div>
+          <div class="miniSub" id="miniSub">—</div>
+        </div>
+      </div>
+
+      <div class="miniMid">
+        <input id="miniSeek" type="range" min="0" max="1000" value="0"/>
+      </div>
+
+      <div class="miniRight">
+        <button class="iconBtn" id="miniPrev" title="Prev">⟪</button>
+        <button class="iconBtn" id="miniPlay" title="Play/Pause">▶</button>
+        <button class="iconBtn" id="miniNext" title="Next">⟫</button>
+      </div>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
